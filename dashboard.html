@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 张园园个人网站</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <style>
+    body {
+      background: var(--light-gray);
+      min-height: 100vh;
+    }
+
+    .admin-header {
+      background: var(--primary-color);
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .admin-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 20px;
+    }
+
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .admin-container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .section-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+    }
+
+    .section-card h2 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 20px;
+      color: var(--primary-color);
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 14px;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .form-group textarea.small {
+      min-height: 80px;
+    }
+
+    .metrics-editor {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .metric-input {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .metric-input input {
+      width: 80px;
+      text-align: center;
+    }
+
+    .metric-input span {
+      font-weight: 600;
+      color: var(--secondary-color);
+    }
+
+    .save-btn {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 20px;
+    }
+
+    .save-btn:hover {
+      background: #0d2754;
+    }
+
+    .save-success {
+      background: #27ae60;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+      text-align: center;
+    }
+
+    .add-item-btn {
+      background: var(--secondary-color);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .experience-item,
+    .project-item {
+      background: var(--light-gray);
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .remove-item-btn {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+
+      .metrics-editor {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <h1 class="admin-title">张园园个人网站 - 后台管理</h1>
+    <button class="logout-btn" onclick="logout()">退出登录</button>
+  </header>
+
+  <div class="admin-container">
+    <div class="save-success" id="save-success">保存成功！网站内容已更新。</div>
+
+    <div class="section-card">
+      <h2>SEO设置</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="seo-title">网页标题</label>
+          <input type="text" id="seo-title" placeholder="请输入网页标题">
+        </div>
+        <div class="form-group">
+          <label for="seo-description">网页描述</label>
+          <input type="text" id="seo-description" placeholder="请输入网页描述">
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>首屏印象</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="hero-name">姓名</label>
+          <input type="text" id="hero-name" placeholder="请输入姓名">
+        </div>
+        <div class="form-group">
+          <label for="hero-title">副标题</label>
+          <input type="text" id="hero-title" placeholder="请输入副标题">
+        </div>
+        <div class="form-group full-width">
+          <label for="hero-slogan">Slogan</label>
+          <textarea id="hero-slogan" class="small" placeholder="请输入个人标语"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="hero-status">求职状态</label>
+          <select id="hero-status">
+            <option value="在职看机会">在职看机会</option>
+            <option value="离职随时到岗">离职随时到岗</option>
+            <option value="暂不考虑新机会">暂不考虑新机会</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="resume-filename">简历文件名</label>
+          <input type="text" id="resume-filename" placeholder="例如：张园园_财务主管_简历.pdf">
+        </div>
+      </div>
+      <div class="form-group full-width" style="margin-top: 30px;">
+        <label>职业形象照</label>
+        <div id="photo-preview-container" style="margin-bottom: 15px;">
+          <img id="hero-photo-preview" src="" alt="照片预览" style="max-width: 200px; max-height: 200px; border-radius: 8px; display: none;">
+          <div id="no-photo-message" style="color: #888;">暂无照片</div>
+        </div>
+        <input type="file" id="photo-upload" accept="image/*" style="display: none;">
+        <button id="upload-photo-btn" class="btn btn-secondary" style="margin-right: 10px;">
+          <i class="fas fa-upload"></i> 上传照片
+        </button>
+        <button id="remove-photo-btn" class="btn" style="background: #e74c3c; color: white; display: none;">
+          <i class="fas fa-trash"></i> 删除照片
+        </button>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>关于我</h2>
+      <div class="form-group">
+        <label for="about-tags">标签（用逗号分隔）</label>
+        <input type="text" id="about-tags" placeholder="例如：中共党员, 中央财经大学硕士">
+      </div>
+      <div class="form-group">
+        <label for="about-content">个人简介</label>
+        <textarea id="about-content" placeholder="请输入个人简介，换行请按Enter"></textarea>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>核心竞争力</h2>
+      <h3 style="margin-bottom: 15px; color: #666;">关键指标</h3>
+      <div class="metrics-editor">
+        <div class="form-group">
+          <label>节税金额</label>
+          <div class="metric-input">
+            <input type="number" id="metric-tax" value="120">
+            <span>万</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>效率提升</label>
+          <div class="metric-input">
+            <input type="number" id="metric-efficiency" value="20">
+            <span>%</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>央企经验</label>
+          <div class="metric-input">
+            <input type="number" id="metric-experience" value="4">
+            <span>年</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>子公司负责</label>
+          <div class="metric-input">
+            <input type="number" id="metric-companies" value="3">
+            <span>家</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>工作经历</h2>
+      <div id="experience-list"></div>
+      <button class="add-item-btn" onclick="addExperienceItem()">添加工作经历</button>
+    </div>
+
+    <div class="section-card">
+      <h2>项目与成就</h2>
+      <div id="project-list"></div>
+      <button class="add-item-btn" onclick="addProjectItem()">添加项目</button>
+    </div>
+
+    <div class="section-card">
+      <h2>联系信息</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="footer-phone">电话</label>
+          <input type="text" id="footer-phone" placeholder="请输入联系电话">
+        </div>
+        <div class="form-group">
+          <label for="footer-email">邮箱</label>
+          <input type="text" id="footer-email" placeholder="请输入邮箱地址">
+        </div>
+        <div class="form-group">
+          <label for="footer-wechat">微信号</label>
+          <input type="text" id="footer-wechat" placeholder="请输入微信号">
+        </div>
+        <div class="form-group">
+          <label for="footer-copyright">版权信息</label>
+          <input type="text" id="footer-copyright" placeholder="请输入版权信息">
+        </div>
+      </div>
+    </div>
+
+    <button class="save-btn" onclick="saveAllContent()">保存所有内容</button>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

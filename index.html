@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" id="meta-description" content="">
+  <title id="page-title">张园园的个人简历</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-brand">张园园</div>
+      <div class="nav-links">
+        <a href="#hero">首页</a>
+        <a href="#about">关于我</a>
+        <a href="#competence">核心竞争力</a>
+        <a href="#experience">工作经历</a>
+        <a href="#projects">项目成就</a>
+        <a href="#footer">联系我</a>
+        <a href="admin/login.html" class="admin-link" target="_blank"><i class="fas fa-user-circle"></i></a>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <section id="hero" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="status-badge" id="status-badge"></div>
+          <h1 id="hero-name" class="hero-name"></h1>
+          <h2 id="hero-title" class="hero-title"></h2>
+          <p id="hero-slogan" class="hero-slogan"></p>
+          <div class="hero-actions">
+            <a href="#" id="download-resume" class="btn btn-primary">
+              <i class="fas fa-download"></i> 下载完整简历
+            </a>
+            <a href="#footer" class="btn btn-secondary">
+              <i class="fas fa-envelope"></i> 联系我
+            </a>
+          </div>
+        </div>
+        <div class="hero-image" id="hero-image">
+          <img id="hero-photo" src="" alt="职业形象照">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="container">
+      <h2 class="section-title">关于我</h2>
+      <div class="about-tags" id="about-tags"></div>
+      <div class="about-content" id="about-content"></div>
+    </div>
+  </section>
+
+  <section id="competence" class="competence">
+    <div class="container">
+      <h2 class="section-title" id="competence-title"></h2>
+      <div class="metrics-grid" id="metrics-grid"></div>
+      <div class="competence-grid" id="competence-grid"></div>
+    </div>
+  </section>
+
+  <section id="experience" class="experience">
+    <div class="container">
+      <h2 class="section-title" id="experience-title"></h2>
+      <div class="timeline" id="timeline"></div>
+      <div class="internships" id="internships">
+        <button class="toggle-btn" id="toggle-internships">展开实习经历</button>
+        <div class="internships-content" id="internships-content"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects">
+    <div class="container">
+      <h2 class="section-title" id="projects-title"></h2>
+      <div class="projects-grid" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-contact">
+          <a href="tel:" id="footer-phone" class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span></span>
+          </a>
+          <a href="mailto:" id="footer-email" class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span></span>
+          </a>
+          <div class="contact-item">
+            <i class="fab fa-weixin"></i>
+            <span id="footer-wechat"></span>
+          </div>
+        </div>
+        <div class="footer-copyright" id="footer-copyright"></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/main.js"></script>
+</body>
+</html>
